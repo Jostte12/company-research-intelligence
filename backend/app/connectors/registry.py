@@ -1,6 +1,7 @@
 from functools import lru_cache
 
 from app.connectors.base import BaseConnector, ConnectorDescriptor, ConnectorStatus
+from app.connectors.wikidata import WikidataConnector
 from app.core.config import Settings, get_settings
 
 
@@ -59,17 +60,8 @@ def _descriptor(
 
 def build_default_registry(settings: Settings) -> ConnectorRegistry:
     registry = ConnectorRegistry()
+    registry.register(WikidataConnector(settings))
     unavailable = [
-        _descriptor(
-            "wikidata",
-            "Wikidata",
-            "company_information",
-            ConnectorStatus.NOT_IMPLEMENTED,
-            "Official Wikidata SPARQL/EntityData APIs; implementation pending",
-            "https://www.wikidata.org/wiki/Wikidata:Data_access",
-            company_search=True,
-            company_details=True,
-        ),
         _descriptor(
             "website",
             "Official Company Website",
