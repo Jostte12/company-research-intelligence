@@ -19,7 +19,9 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./cri.db"
     api_prefix: str = "/api/v1"
     frontend_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173"]
-    http_user_agent: str = "CRI/0.1"
+    http_user_agent: str = (
+        "CRI/0.1 (+https://github.com/Jostte12/company-research-intelligence)"
+    )
     http_timeout_seconds: float = 20.0
     http_max_bytes: int = 2_000_000
     credential_encryption_key: str | None = None
